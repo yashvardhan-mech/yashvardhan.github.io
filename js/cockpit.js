@@ -12,6 +12,8 @@
     '4': { name: '4th', ratio: '0.64 : 1', teeth: '25 → 16', rpm: 110, drive: 25, output: 16, status: 'OVERDRIVE · OUTPUT TURNING AT 110 RPM, AS MEASURED' }
   };
 
+  window.SHIFT_GEARS = GEARS; // the chat box reads its gearbox numbers from here
+
   /* ---------- gear geometry ---------- */
   var M = 10, VBW = 520, VBH = 360, CY = 180;
   var C = { orange: '#FF6B1A', raised: '#1C1F23', chalk: '#EEEAE2', viz: '#101114' };

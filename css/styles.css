@@ -503,3 +503,37 @@ a[href^="mailto"] { overflow-wrap: anywhere; word-break: break-word; max-width: 
   .g-tokyo .c{grid-column:4;grid-row:1}.g-tokyo .d{grid-column:2;grid-row:2}
   .g-tokyo .e{grid-column:3 / 5;grid-row:2}
 }
+
+/* ============================================================
+   CHAT BOX (js/chat.js, answers in js/chat-data.js)
+   ============================================================ */
+.chat-open{position:fixed;right:20px;bottom:20px;z-index:970;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--asphalt);background:var(--ignition);color:var(--asphalt);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.chat-open:hover{filter:brightness(1.12)}
+.chat-on .chat-open,.chat-on .spa-map{visibility:hidden}
+body .spa-map{bottom:80px;right:20px} /* lap map sits above the chat button */
+.chat-box{position:fixed;right:20px;bottom:20px;z-index:980;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.chat-box[hidden]{display:none}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 12px 18px;border-bottom:1px solid var(--rule)}
+.chat-head>div{display:flex;flex-direction:column;line-height:1.35}
+.chat-head strong{font-weight:800;font-stretch:125%;font-size:17px}
+.chat-head span{font-size:13px;color:var(--dim)}
+.chat-close{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--chalk);font:inherit;font-size:26px;line-height:1;cursor:pointer}
+.chat-close:hover{background:var(--raised)}
+.chat-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chat-log:focus-visible{outline-offset:-3px}
+.chat-msg{align-self:flex-start;max-width:88%;padding:10px 14px;border-radius:14px;background:var(--raised);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.chat-msg.me{align-self:flex-end;background:var(--chalk);color:var(--asphalt)}
+.chat-msg a{display:block;margin-top:6px;padding:4px 0;color:var(--ignition);font-weight:600}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chat-chips button{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--rule-2);background:transparent;color:var(--chalk);font:inherit;font-size:14px;line-height:1.3;text-align:left;cursor:pointer}
+.chat-chips button:hover{border-color:var(--ignition)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+.chat-form input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--rule-2);background:var(--asphalt);color:var(--chalk);font:inherit;font-size:16px}
+.chat-form input::placeholder{color:var(--dim);opacity:1}
+.chat-form button{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--ignition);color:var(--asphalt);font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:600px){
+  .chat-on .pit-mute{visibility:hidden} /* it would cover the text field */
+  .chat-open{right:12px;bottom:12px}
+  body .spa-map{right:12px;bottom:70px}
+  .chat-box{right:12px;bottom:12px;height:min(560px,calc(100dvh - 24px))}
+}
