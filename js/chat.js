@@ -60,24 +60,32 @@
   /* ---------- interface ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
-  // the yellow gear from the real gearbox, with a face: the body turns, the eyes stay level
-  function face() {
-    var d = '', n = 10, i, k, R = [[-.32, 20], [-.17, 26], [.17, 26], [.32, 20]];
-    for (i = 0; i < n; i++) for (k = 0; k < 4; k++) { var a = (i + R[k][0]) * 2 * Math.PI / n; d += (d ? 'L' : 'M') + (R[k][1] * Math.cos(a)).toFixed(2) + ' ' + (R[k][1] * Math.sin(a)).toFixed(2); }
-    return '<svg class="gear-face" viewBox="-30 -30 60 60" aria-hidden="true"><path class="gf-body" d="' + d + 'Z" fill="#F2B705" stroke="#17191C" stroke-width="2.5" stroke-linejoin="round"/>'
-      + '<g class="gf-eyes"><circle cx="-7" cy="-3" r="6" fill="#fff" stroke="#17191C" stroke-width="1.8"/><circle cx="7" cy="-3" r="6" fill="#fff" stroke="#17191C" stroke-width="1.8"/>'
-      + '<g class="gf-pupils"><circle cx="-7" cy="-3" r="2.7" fill="#17191C"/><circle cx="7" cy="-3" r="2.7" fill="#17191C"/></g></g>'
-      + '<path d="M-6 8Q0 13 6 8" fill="none" stroke="#17191C" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  // a race driver, visor up, waving
+  var drivers = 0;
+  function driver() {
+    var id = 'drv' + (++drivers), INK = '#17191C', RED = '#C4183A', line = ' stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+    return '<svg class="driver" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="' + id + '"><circle cx="50" cy="50" r="46"/></clipPath></defs>'
+      + '<circle cx="50" cy="50" r="46" fill="#E4E6E7"/><g clip-path="url(#' + id + ')">'
+      + '<path d="M12 104C12 84 30 77 52 77S92 84 92 104Z" fill="' + RED + '"' + line + '/><path d="M46 78h12v24H46z" fill="#fff"/></g>'
+      + '<circle cx="50" cy="50" r="46" fill="none"' + line + '/>'
+      + '<path d="M28 48C28 29 39 18 53 18S78 29 78 47V61C78 71 71 78 61 78H44C34 78 28 70 28 60Z" fill="#fff"' + line + '/>'
+      + '<path d="M46.5 20C51 18.5 56 18.5 60.5 20V33H46.5Z" fill="' + RED + '"/>'
+      + '<rect x="33" y="38" width="41" height="22" rx="10" fill="#B9825F"' + line + '/>'
+      + '<path d="M32 38C38 30 68 30 75 38" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>'
+      + '<g class="drv-eyes" fill="' + INK + '"><circle cx="46" cy="49" r="3.6"/><circle cx="62" cy="49" r="3.6"/></g>'
+      + '<path d="M47 68H60" fill="none"' + line + '/>'
+      + '<g class="drv-arm"><path d="M22 88L10 58" fill="none" stroke="' + INK + '" stroke-width="19" stroke-linecap="round"/><path d="M22 88L10 58" fill="none" stroke="' + RED + '" stroke-width="13" stroke-linecap="round"/>'
+      + '<path d="M1 53C-3 47-7 41-9 36C-10 32-5 30-3 34L0 39L-1 27C-1 22 5 22 6 27L7 37L10 26C11 22 17 23 16 28L14 39L19 33C22 30 26 33 24 37L17 53C14 59 4 59 1 53Z" fill="#fff"' + line + '/></g></svg>';
   }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function build() {
     var open = el('button', 'chat-open'); open.type = 'button';
-    open.innerHTML = face(); open.appendChild(el('span', '', 'Ask Yashvardhan'));
+    open.innerHTML = driver(); open.appendChild(el('span', '', 'Ask Yashvardhan'));
     open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat-box');
     var box = el('section', 'chat-box'); box.id = 'chat-box'; box.hidden = true; box.setAttribute('aria-label', 'Ask Yashvardhan a question');
     var head = el('div', 'chat-head'), title = el('div'), close = el('button', 'chat-close', '×');
-    head.innerHTML = face(); title.className = 'chat-title';
+    head.innerHTML = driver(); title.className = 'chat-title';
     title.appendChild(el('strong', '', 'Ask Yashvardhan'));
     title.appendChild(el('span', '', 'Automatic answers, written by me'));
     close.type = 'button'; close.setAttribute('aria-label', 'Close chat');
@@ -146,22 +154,6 @@
       tipTimer = setTimeout(function () { tip.classList.remove('on'); tipTimer = setTimeout(nudge, 14000); }, 6000);
     }
     tipTimer = setTimeout(nudge, 5000);
-
-    /* the eyes follow the pointer */
-    if (!still) {
-      var queued = false, mx = 0, my = 0;
-      addEventListener('pointermove', function (e) {
-        mx = e.clientX; my = e.clientY; if (queued) return; queued = true;
-        requestAnimationFrame(function () {
-          queued = false;
-          document.querySelectorAll('.gear-face').forEach(function (s) {
-            var r = s.getBoundingClientRect(); if (!r.width) return;
-            var a = Math.atan2(my - r.top - r.height / 2, mx - r.left - r.width / 2);
-            s.querySelector('.gf-pupils').style.transform = 'translate(' + (2.6 * Math.cos(a)).toFixed(2) + 'px,' + (2.6 * Math.sin(a)).toFixed(2) + 'px)';
-          });
-        });
-      }, { passive: true });
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
