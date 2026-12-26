@@ -155,8 +155,28 @@
     addEventListener('scroll', wake, { passive: true });
   }
 
+  /* ---------- 6. the rig demo: start both recorded runs together, loop when both have finished ---------- */
+  function rigDemo() {
+    var box = document.querySelector('.rig-demo'); if (!box) return;
+    var frames = all('iframe', box), ready = 0, done = 0, vis = false, playing = false;
+    function tell(m) { frames.forEach(function (f) { f.contentWindow.postMessage({ rig: m }, '*'); }); }
+    function play() {
+      if (playing || !vis || ready < frames.length) return;
+      if (reduce) { tell('peak'); return; }
+      playing = true; done = 0; tell('play');
+    }
+    addEventListener('message', function (e) {
+      if (!e.data || !frames.some(function (f) { return f.contentWindow === e.source; })) return;
+      if (e.data.rig === 'ready') { ready++; play(); }
+      if (e.data.rig === 'done' && ++done === frames.length) setTimeout(function () { playing = false; play(); }, 4000);
+    });
+    // frames that loaded before this script ran have already said they are ready
+    frames.forEach(function (f) { try { if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.__feed) ready++; } catch (x) {} });
+    new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; play(); }, { threshold: 0.35 }).observe(box.querySelector('.rig-pair'));
+  }
+
   function start() {
-    viewer(); contactGears();
+    viewer(); contactGears(); rigDemo();
     if (reduce || !('IntersectionObserver' in window) || !document.body.animate) return;
     headline(); heat(); counts(); unveil();
   }

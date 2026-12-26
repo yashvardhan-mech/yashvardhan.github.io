@@ -541,3 +541,15 @@ body .spa-map{bottom:80px;right:20px} /* lap map sits above the chat button */
   .logtable tbody tr:hover td:nth-child(2){transform:translateX(10px)}
 }
 .on-dark .cta{background:#A5122A;color:#FFFFFF}
+
+/* rig demo: two recorded runs side by side */
+.rig-demo{padding:clamp(20px,3vw,36px);border-radius:8px;background:#101214;color:#F1F2F2}
+.rig-demo h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,3.8vw,48px);line-height:1.08}
+.rig-demo p{margin:10px 0 24px;max-width:62ch;font-size:17px;color:#C6CBCF}
+.rig-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px}
+.rig-pair figure{margin:0;border-radius:8px;overflow:hidden;background:#1A1D20}
+.rig-pair figcaption{padding:14px 18px 0;font-size:19px;font-weight:700}
+.rig-pair iframe{display:block;width:100%;height:clamp(320px,34vw,440px);border:0;pointer-events:none}
+/* chart labels: larger, and larger again where the chart shrinks on phones */
+.result-card svg text[style*="600"]{font-size:16px!important;font-weight:700!important}
+@media (max-width:600px){.result-card svg text{font-size:18px!important}.result-card svg text[style*="600"]{font-size:21px!important}}

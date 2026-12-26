@@ -443,6 +443,7 @@
       if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
       var href = a.getAttribute('href');
       if (!/\.html(#.*)?$/.test(href) || /^https?:/.test(href)) return;
+      if (/rig-dashboard/.test(href)) return; // that page has no doors to open
       e.preventDefault();
       Sfx.play('rumble', 0.5);
       var o = buildOverlay(false);
@@ -450,9 +451,19 @@
       Promise.all([
         anim(top, [{ transform: 'translateY(-101%)' }, { transform: 'translateY(0)' }], { duration: 620, easing: 'cubic-bezier(.76,0,.18,1)' }),
         anim(bottom, [{ transform: 'translateY(101%)' }, { transform: 'translateY(0)' }], { duration: 620, easing: 'cubic-bezier(.76,0,.18,1)' })
-      ]).then(function () { store('pit-nav', '1'); window.location.href = a.href; });
+      ]).then(function () {
+        store('pit-nav', '1'); window.location.href = a.href;
+        setTimeout(function () { if (o.isConnected) openDoors(o); }, 6000); // never leave the doors shut if the next page doesn't load
+      });
     });
   }
+
+  /* the browser's back button can bring this page back exactly as it was left, doors shut: open them */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    store('pit-nav', '0');
+    document.querySelectorAll('.pit-overlay').forEach(function (o) { if (!o.querySelector('.pit-stage')) openDoors(o); });
+  });
 
   /* ---------- start ---------- */
   window.PitStop = { sfx: Sfx, swap: swap, cancel: cancelSwap, replay: function () { store('pit-intro', ''); intro(); } };
