@@ -511,7 +511,7 @@
     links();
     if (reduce) return;
     if (store('pit-nav') === '1') { store('pit-nav', '0'); openDoors(buildOverlay(false)); return; }
-    if (store('pit-intro') !== '1') intro();
+    if (document.getElementById('cockpit') && store('pit-intro') !== '1') intro(); // homepage only
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
