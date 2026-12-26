@@ -5,9 +5,9 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IMG = 'assets/img/';
-  var RED = '#E10E1C', ORANGE = '#FF6B1A', CHALK = '#F2EFEA', INK = '#0A0A0B';
-  var MONO = "'IBM Plex Mono',ui-monospace,monospace";
-  var EXP = "font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:125%";
+  var RED = '#E10E1C', ORANGE = '#E23A50', CHALK = '#F2EFEA', INK = '#0A0A0B';
+  var MONO = "'Sofia Sans',system-ui,sans-serif";
+  var EXP = 'font-family:"Sofia Sans Condensed",sans-serif;font-weight:900';
 
   // script font for first names and roles
   var lk = document.createElement('link');
@@ -23,20 +23,21 @@
     + '.tt-script{font-family:Yellowtail,"Brush Script MT",cursive;font-weight:400;color:' + RED + ';line-height:1;white-space:nowrap}'
     + '.tt-bold{' + EXP + ';text-transform:uppercase;line-height:.86;letter-spacing:-.02em;white-space:nowrap;transform:skewX(-8deg)}'
     + '.tt-ghost{position:absolute;left:0;' + EXP + ';text-transform:uppercase;white-space:nowrap;line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.14)}'
-    + '.tt-tag{position:absolute;font-family:' + MONO + ';font-size:clamp(9px,1vw,13px);letter-spacing:.16em;color:rgba(242,239,234,.75);z-index:5}'
-    + '.tt-skip{position:absolute;right:20px;bottom:calc(7vh + 14px);z-index:30;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:' + CHALK + ';font-family:' + MONO + ';font-size:12px;letter-spacing:.14em;cursor:pointer}'
+    + '.tt-tag{position:absolute;font-family:' + MONO + ';font-size:clamp(9px,1vw,13px);letter-spacing:.03em;color:rgba(242,239,234,.75);z-index:5}'
+    + '.tt-skip{position:absolute;right:20px;bottom:calc(7vh + 14px);z-index:30;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:' + CHALK + ';font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer}'
     + '.tt-floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;transform:perspective(500px) rotateX(72deg);transform-origin:bottom;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.0) 0 60px,rgba(255,255,255,.18) 60px 62px);animation:tt-floor .35s linear infinite}'
     + '@keyframes tt-floor{to{background-position:0 0,0 62px}}'
     + '.tt-streak{position:absolute;height:2px;width:60vw;background:linear-gradient(90deg,transparent,#fff,transparent);filter:drop-shadow(0 0 8px #fff)}'
     + '.tt-band{position:absolute;left:-20%;right:-20%;top:50%;height:clamp(70px,13vw,170px);transform:translateY(-50%) rotate(-18deg);background:' + CHALK + ';display:flex;align-items:center;justify-content:center;gap:2vw;box-shadow:0 0 0 3px ' + INK + ',0 0 0 5px ' + CHALK + '}'
     + '.tt-disc{position:absolute;left:50%;top:50%;width:min(70vmin,620px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#2b2b2e 0 8deg,#111 8deg 16deg);box-shadow:inset 0 0 0 7vmin #0d0d0f,inset 0 0 0 7.6vmin ' + RED + ';filter:blur(1.5px);animation:tt-spin .22s linear infinite}'
     + '@keyframes tt-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}'
-    + '.tt-watch{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #3A3F46;background:transparent;color:' + CHALK + ';font-family:' + MONO + ';font-size:12px;letter-spacing:.12em;cursor:pointer}'
-    + '.tt-watch:hover{border-color:' + ORANGE + '}';
+    + '.tt-watch{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;padding:0 18px 0 14px;border-radius:6px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);font-weight:600'
+    + ';font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer}'
+    + '.tt-watch:hover{border-color:var(--chalk)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function anim(el, kf, o) { if (!el || !el.animate) return Promise.resolve(); return el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.2,.9,.25,1)' }, o)).finished.catch(function () {}); }
+  function anim(el, kf, o) { if (!el || !el.animate) return Promise.resolve(); return el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.22,.8,.24,1)' }, o)).finished.catch(function () {}); }
   function sfx(n, o, d) { try { if (window.PitStop && window.PitStop.sfx) window.PitStop.sfx.play(n, o, d); } catch (e) {} }
   function el(parent, cls, style, html) { var d = document.createElement('div'); d.className = cls; if (style) d.setAttribute('style', style); if (html) d.innerHTML = html; parent.appendChild(d); return d; }
   function tags(card, list) { list.forEach(function (t) { el(card, 'tt-tag', t[1], t[0]); }); }
@@ -53,9 +54,9 @@
       for (var i = 0; i < 5; i++) { var s = el(c, 'tt-streak', 'top:' + (14 + i * 15) + '%;left:-60vw'); anim(s, [{ transform: 'translateX(0)' }, { transform: 'translateX(220vw)' }], { duration: 650 + i * 120, delay: i * 90, easing: 'linear', fill: 'none' }); }
       var w = el(c, '', 'position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;z-index:3',
         '<div class="tt-bold" style="font-size:clamp(64px,16vw,230px);color:transparent;-webkit-text-stroke:2px ' + CHALK + '">SHIFT</div>'
-        + '<div style="font-family:' + MONO + ';font-size:clamp(10px,1.2vw,14px);letter-spacing:.3em;margin-top:2vh;color:#bbb">YASHVARDHAN SONEGARA · PORTFOLIO · 2026</div>');
+        + '<div style="font-family:' + MONO + ';font-size:clamp(10px,1.2vw,14px);letter-spacing:.03em;margin-top:2vh;color:#bbb">YASHVARDHAN SONEGARA · PORTFOLIO · 2026</div>');
       c.style.opacity = 1; sfx('whoosh', 0.7);
-      await anim(w, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(1.5)', filter: 'blur(12px)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', filter: 'blur(0)' }], { duration: 700 });
+      await anim(w, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(1.1)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 700 });
       await wait(450);
       return c;
     },
@@ -89,7 +90,7 @@
       anim(g1, [{ transform: 'translateX(0)' }, { transform: 'translateX(-18vw)' }], { duration: 1600, easing: 'linear' });
       anim(g2, [{ transform: 'translateX(-30vw)' }, { transform: 'translateX(-12vw)' }], { duration: 1600, easing: 'linear' });
       anim(im, [{ transform: 'translate(-50%,-46%) scale(.94)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 500 });
-      await anim(name, [{ opacity: 0, letterSpacing: '.4em', filter: 'blur(8px)' }, { opacity: 1, letterSpacing: '0', filter: 'blur(0)' }], { duration: 520, delay: 180 });
+      await anim(name, [{ opacity: 0, transform: 'translate(-50%,2.4vh)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: 520, delay: 180 });
       await wait(800);
       return c;
     },
@@ -98,7 +99,7 @@
       var c = el(stage, 'tt-card', 'background:#0d0d0f');
       var im = el(c, 'tt-img', 'background-image:url(' + IMG + 'hackathon-judges.jpg);filter:grayscale(1) contrast(1.2) brightness(.55)');
       el(c, 'tt-tint', 'background:linear-gradient(162deg,transparent 0 52%,' + RED + ' 52.2% 100%);opacity:.9;mix-blend-mode:multiply');
-      var band = el(c, 'tt-band', '', '<span class="tt-script" style="font-size:clamp(26px,4.2vw,60px);transform:rotate(-4deg)">Stop the</span><span class="tt-bold" style="font-size:clamp(36px,7vw,104px);color:' + INK + '">SECOND CELL</span><span style="font-family:' + MONO + ';font-size:clamp(10px,1.2vw,15px);letter-spacing:.14em;color:#444;align-self:flex-start;margin-top:2vw">39.75 °C<br>PEAK</span>');
+      var band = el(c, 'tt-band', '', '<span class="tt-script" style="font-size:clamp(26px,4.2vw,60px);transform:rotate(-4deg)">Stop the</span><span class="tt-bold" style="font-size:clamp(36px,7vw,104px);color:' + INK + '">SECOND CELL</span><span style="font-family:' + MONO + ';font-size:clamp(10px,1.2vw,15px);letter-spacing:.03em;color:#444;align-self:flex-start;margin-top:2vw">39.75 °C<br>PEAK</span>');
       tags(c, [['MERCEDES-BENZ R&amp;D INDIA · HACKATHON', 'top:calc(7vh + 18px);left:6vw'], ['4TH GEAR · OVERDRIVE', 'bottom:calc(7vh + 18px);right:6vw']]);
       c.style.opacity = 1; sfx('gun', 0.18);
       anim(im, [{ transform: 'scale(1.15) translateX(2%)' }, { transform: 'scale(1.05) translateX(-2%)' }], { duration: 1700, easing: 'linear' });
@@ -142,19 +143,17 @@
       var t = el(c, '', 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;text-align:center',
         '<div class="tt-bold" style="font-size:clamp(46px,9vw,140px)">SHIFT THROUGH</div><div class="tt-bold" style="font-size:clamp(46px,9vw,140px);color:' + ORANGE + '">MY WORK</div>');
       c.style.opacity = 1; sfx('rumble', 0.8);
-      anim(disc, [{ opacity: 0, filter: 'blur(1.5px)' }, { opacity: 1, filter: 'blur(3px)' }], { duration: 500 });
-      await anim(t, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(1.6)', filter: 'blur(14px)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', filter: 'blur(0)' }], { duration: 560, delay: 200 });
+      anim(disc, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+      await anim(t, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(1.1)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 560, delay: 200 });
       sfx('thud', 1);
       await wait(900);
       return c;
     }
   ];
 
-  async function cut(stage, prev) {
-    // a hard white flash between cards, like a camera strobe
-    var f = el(stage, '', 'position:absolute;inset:0;background:#fff;z-index:15;pointer-events:none');
-    anim(f, [{ opacity: .85 }, { opacity: 0 }], { duration: 180, easing: 'linear' }).then(function () { f.remove(); });
-    if (prev) setTimeout(function () { prev.remove(); }, 40);
+  // each card dissolves over the last one
+  function dissolve(card, prev) {
+    anim(card, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease-in-out" }).then(function () { prev.remove(); });
   }
 
   function play() {
@@ -163,7 +162,7 @@
     var o = document.createElement('div'); o.className = 'tt'; o.setAttribute('role', 'presentation');
     el(o, 'tt-bar t'); el(o, 'tt-bar b');
     var stage = el(o, '', 'position:absolute;inset:0');
-    var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'tt-skip'; skip.textContent = 'SKIP INTRO ›'; o.appendChild(skip);
+    var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'tt-skip'; skip.textContent = 'Skip intro'; o.appendChild(skip);
     document.body.appendChild(o);
     var stopped = false, resolveFn;
     playing = new Promise(function (r) { resolveFn = r; });
@@ -180,8 +179,9 @@
       await preload(['me.jpg', 'gearbox-full.jpg', 'hackathon-judges.jpg', 'bmw-drift.jpg', 'moon3.jpg'].map(function (s) { return IMG + s; }));
       var prev = null;
       for (var i = 0; i < CARDS.length && !stopped; i++) {
-        if (i) await cut(stage, prev);
-        prev = await CARDS[i](stage);
+        var turnOver = CARDS[i](stage), card = stage.lastElementChild;
+        if (prev) dissolve(card, prev);
+        prev = await turnOver;
       }
       finish();
     })();
@@ -195,7 +195,7 @@
     var hero = document.querySelector('#top .container') || document.getElementById('top');
     if (!hero || reduce) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tt-watch';
-    b.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="' + ORANGE + '"/></svg>WATCH THE INTRO';
+    b.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Watch the intro';
     b.addEventListener('click', function () { play(); });
     hero.appendChild(b);
   }

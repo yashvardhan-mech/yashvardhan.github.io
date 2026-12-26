@@ -2,31 +2,34 @@
    DESIGN TOKENS
    ============================================================ */
 :root {
-  /* Backgrounds */
-  --asphalt: #0C0D0F;
-  --panel:   #15171A;
-  --raised:  #1C1F23;
-  --viz:     #101114;
+  /* Colours come from the real gearbox: crimson and white printed gears,
+     one yellow gear, a black frame, photographed on pale marble.
+     Names are kept from the first design: "asphalt" is the page, "chalk" is the text. */
+  --asphalt: #E4E6E7;   /* page */
+  --panel:   #F4F5F5;
+  --raised:  #FFFFFF;
+  --viz:     #FFFFFF;
+  --rule:    #C9CDD0;
+  --rule-2:  #9EA4A9;
+  --chalk:   #17191C;   /* text */
+  --muted:   #3F454B;
+  --dim:     #5B6269;
+  --ignition: #A5122A;  /* crimson gear */
+  --idler:    #F2B705;  /* the yellow gear: small marks only */
+  --paper:     #FFFFFF;
+  --ink:       #17191C;
+  --ink-muted: #545B62;
+  --rust:      #A5122A;
 
-  /* Rules / dividers */
-  --rule:    #2B2F35;
-  --rule-2:  #3A3F46;
-
-  /* Text — dark mode */
-  --chalk:   #EEEAE2;
-  --muted:   #C9CCD1;   /* body copy on dark */
-  --dim:     #A3A8B0;   /* labels on dark */
-
-  /* Accent */
-  --ignition: #FF6B1A;
-
-  /* Light section (logbook / paper) */
-  --paper:     #ECE8DF;
-  --ink:       #15171A;
-  --ink-muted: #565A61;
-
-  /* Darker orange */
-  --rust: #A63A08;
+  --display: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', system-ui, sans-serif;
+  /* one easing for everything that moves: quick start, long soft landing, no bounce */
+  --glide: cubic-bezier(.22,.8,.24,1);
+}
+/* sections that stay dark, so photographs carry them */
+.on-dark {
+  --panel: #1A1D20; --raised: #24282C; --rule: #33383D; --rule-2: #50575E;
+  --chalk: #F1F2F2; --muted: #C6CBCF; --dim: #A1A8AE; --ignition: #EE5468; --asphalt: #101214;
 }
 
 /* ============================================================
@@ -37,6 +40,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   /* Prevent iOS text inflation */
   -webkit-text-size-adjust: 100%;
 }
@@ -45,14 +49,14 @@ body {
   margin: 0;
   background-color: var(--asphalt);
   color: var(--chalk);
-  font-family: 'Archivo', system-ui, sans-serif;
+  font-family: var(--text);
   line-height: 1.6;
 }
 
 /* Monospace elements fall back to ui-monospace */
 code, kbd, samp, pre,
 .mono {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--text);
 }
 
 /* ============================================================
@@ -68,7 +72,7 @@ code, kbd, samp, pre,
    ============================================================ */
 button:active,
 a:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
 /* ============================================================
@@ -84,14 +88,7 @@ a:active {
    GLOBAL LINK / BUTTON TRANSITIONS
    ============================================================ */
 a, button {
-  transition:
-    background-color .15s,
-    color .15s,
-    border-color .15s,
-    box-shadow .2s,
-    transform .12s,
-    opacity .15s,
-    filter .15s;
+  transition: background-color .25s, color .25s, border-color .25s, box-shadow .35s, transform .35s var(--glide), opacity .25s, filter .25s;
 }
 
 a {
@@ -142,7 +139,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--text);
   font-weight: 600;
   font-size: 15px;
   color: var(--ignition);
@@ -150,9 +147,9 @@ header {
 
 .header-name {
   font-weight: 800;
-  font-stretch: 125%;
+  font-family: var(--display);
   font-size: 17px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 /* ============================================================
@@ -185,7 +182,7 @@ header nav {
   font-weight: 700;
   background: var(--chalk);
   color: var(--asphalt);
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .pill:hover {
@@ -210,14 +207,15 @@ header nav {
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  padding: 0 18px 0 14px;
-  border-radius: 999px;
+  padding: 8px 18px 8px 14px;
+  line-height: 1.35;
+  border-radius: 6px;
   border: 1px solid var(--rule-2);
   background: var(--panel);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 12px;
+  font-family: var(--text);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: 0;
   color: var(--chalk);
 }
 
@@ -231,10 +229,10 @@ header nav {
 
 /* Tagline */
 .hero-tagline {
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 13px;
+  font-family: var(--text);
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: .12em;
+  letter-spacing: 0;
   color: var(--dim);
 }
 
@@ -242,15 +240,16 @@ header nav {
 .hero-headline {
   margin: 0;
   font-weight: 800;
-  font-stretch: 125%;
-  font-size: clamp(40px, 9vw, 120px);
-  line-height: .92;
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-size: clamp(64px, 10.5vw, 156px);
+  line-height: .86;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 /* "my work." in ignition color */
 .hero-headline em {
+  display: block;
   font-style: normal;
   color: var(--ignition);
 }
@@ -276,31 +275,12 @@ header nav {
 }
 
 /* ============================================================
-   GEAR SPIN ANIMATIONS
-   ============================================================ */
-.spin {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-.cw  { animation-name: cw; }
-.ccw { animation-name: ccw; }
-
-@keyframes cw  { to { transform: rotate(360deg); } }
-@keyframes ccw { to { transform: rotate(-360deg); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .spin { animation: none; }
-}
-
-/* ============================================================
    CTA & GHOST BUTTON / LINK STYLES
    ============================================================ */
 .cta {
   min-height: 52px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: none;
   background: var(--ignition);
   color: var(--asphalt);
@@ -318,7 +298,7 @@ header nav {
 .ghost {
   min-height: 52px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 2px solid var(--rule-2);
   background: transparent;
   color: var(--chalk);
@@ -354,7 +334,7 @@ header nav {
   font: inherit;
   font-weight: 800;
   font-size: 22px;
-  font-stretch: 125%;
+  font-family: var(--display);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -369,7 +349,7 @@ header nav {
   background: var(--ignition);
   border-color: var(--ignition);
   color: var(--asphalt);
-  box-shadow: 0 0 0 8px rgba(255, 107, 26, 0.16);
+  box-shadow: 0 0 0 8px rgba(165, 18, 42, .14);
 }
 
 /* ============================================================
@@ -390,16 +370,16 @@ header nav {
 }
 
 .logtable thead th {
-  border-bottom: 1px solid #C9C3B5;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
-  font-size: 11px;
+  border-bottom: 1px solid var(--rule-2);
+  font-family: var(--text);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: .12em;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
 .logtable tbody td {
-  border-bottom: 1px solid #D3CDBF;
+  border-bottom: 1px solid var(--rule);
   font-size: 16px;
 }
 
@@ -444,7 +424,7 @@ footer { background: var(--asphalt); color: var(--dim); }
 #readout-ratio,
 #readout-teeth,
 #readout-output {
-  font-size: clamp(20px, 2.4vw, 30px);
+  font-size: clamp(26px, 2.8vw, 36px);
   white-space: nowrap;
 }
 
@@ -459,7 +439,7 @@ footer { background: var(--asphalt); color: var(--dim); }
 /* Photography: moon grid */
 .moon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (min-width:1000px){.moon-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.moon-grid a img{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.moon-grid a img{transition:transform .9s var(--glide)}
 .moon-grid a:hover img{transform:scale(1.07)}
 
 /* Result chart: lines draw in when the card bolts into view */
@@ -470,7 +450,7 @@ footer { background: var(--asphalt); color: var(--dim); }
 /* Photography: BMW grid */
 .bmw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:700px){.bmw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bmw-grid a img{transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.bmw-grid a img{transition:transform .9s var(--glide)}
 .bmw-grid a:hover img{transform:scale(1.05)}
 
 /* keep wide things inside phone screens */
@@ -480,17 +460,17 @@ a[href^="mailto"] { overflow-wrap: anywhere; word-break: break-word; max-width: 
 @media (max-width: 480px) { a[href^="mailto"] { font-size: 14px !important; padding: 0 18px !important; } }
 
 /* about-me extras */
-.about-extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:rgba(255,255,255,.02)}
+.about-extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px;border:1px solid var(--rule);border-radius:8px;background:var(--panel)}
 .about-extras div{display:flex;flex-direction:column;gap:4px}
 .about-extras div span:last-child{font-size:15px;font-weight:600;color:var(--chalk);line-height:1.35}
 
 /* photo galleries: tiles of mixed shapes */
 .shoot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw;grid-auto-flow:dense;gap:10px}
-.shoot-grid figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--rule)}
+.shoot-grid figure{position:relative;margin:0;border-radius:8px;overflow:hidden;background:#000;border:1px solid var(--rule)}
 .shoot-grid a{display:block;width:100%;height:100%}
-.shoot-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.shoot-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--glide)}
 .shoot-grid a:hover img{transform:scale(1.05)}
-.shoot-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#EEEAE2;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.shoot-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family: var(--text);font-size:14px;font-weight:600;color:#F1F2F2;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
 .shoot-grid .big,.shoot-grid .w2{grid-column:span 2}
 .shoot-grid .tall{grid-row:span 2}
 @media (min-width:800px){
@@ -507,21 +487,21 @@ a[href^="mailto"] { overflow-wrap: anywhere; word-break: break-word; max-width: 
 /* ============================================================
    CHAT BOX (js/chat.js, answers in js/chat-data.js)
    ============================================================ */
-.chat-open{position:fixed;right:20px;bottom:20px;z-index:970;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--asphalt);background:var(--ignition);color:var(--asphalt);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.chat-open{position:fixed;right:20px;bottom:20px;z-index:970;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--asphalt);background:var(--ignition);color:var(--asphalt);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .chat-open:hover{filter:brightness(1.12)}
 .chat-on .chat-open,.chat-on .spa-map{visibility:hidden}
 body .spa-map{bottom:80px;right:20px} /* lap map sits above the chat button */
-.chat-box{position:fixed;right:20px;bottom:20px;z-index:980;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.chat-box{position:fixed;right:20px;bottom:20px;z-index:980;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:8px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .chat-box[hidden]{display:none}
 .chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 12px 18px;border-bottom:1px solid var(--rule)}
 .chat-head>div{display:flex;flex-direction:column;line-height:1.35}
-.chat-head strong{font-weight:800;font-stretch:125%;font-size:17px}
+.chat-head strong{font-weight:800;font-family: var(--display);font-size:17px}
 .chat-head span{font-size:13px;color:var(--dim)}
 .chat-close{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--chalk);font:inherit;font-size:26px;line-height:1;cursor:pointer}
 .chat-close:hover{background:var(--raised)}
 .chat-log{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px}
 .chat-log:focus-visible{outline-offset:-3px}
-.chat-msg{align-self:flex-start;max-width:88%;padding:10px 14px;border-radius:14px;background:var(--raised);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.chat-msg{align-self:flex-start;max-width:88%;padding:10px 14px;border-radius:8px;background:var(--raised);font-size:15px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .chat-msg.me{align-self:flex-end;background:var(--chalk);color:var(--asphalt)}
 .chat-msg a{display:block;margin-top:6px;padding:4px 0;color:var(--ignition);font-weight:600}
 .chat-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -537,3 +517,5 @@ body .spa-map{bottom:80px;right:20px} /* lap map sits above the chat button */
   body .spa-map{right:12px;bottom:70px}
   .chat-box{right:12px;bottom:12px;height:min(560px,calc(100dvh - 24px))}
 }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

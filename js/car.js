@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var O = '#FF6B1A', D = '#15171A', K = '#0A0A0B', C = '#EEEAE2', G = '#3A3F46', MONO = "'IBM Plex Mono',ui-monospace,monospace";
+  var O = '#E23A50', D = '#15171A', K = '#0A0A0B', C = '#EEEAE2', G = '#3A3F46', MONO = "'Sofia Sans',system-ui,sans-serif";
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function anim(el, frames, opts) {
@@ -39,7 +39,7 @@
     enginecover: { off: [-30, -122, 0], lbl: [300, 146, 'ENGINE COVER'],
       svg: '<path d="M150,206 C230,194 310,168 390,148 L486,124 Q512,116 530,124 L566,150 L566,184 L300,204 L168,216 Z" fill="' + O + '"/>'
         + '<path d="M240,196 L446,134 L482,128 L482,150 L300,198 Z" fill="' + D + '"/>'
-        + '<text x="400" y="170" fill="' + C + '" font-family="Archivo,system-ui,sans-serif" font-weight="800" font-size="32" font-style="italic">24</text>'
+        + '<text x="400" y="170" fill="' + C + '" font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="32" font-style="italic">24</text>'
         + '<path d="M532,124 L560,128 L560,144 L534,144 Z" fill="' + K + '"/>' },
     tub: { off: [0, 0, 0], lbl: [628, 228, 'SURVIVAL CELL', 'middle', D],
       svg: '<path d="M536,150 L704,168 L724,200 L724,238 L516,240 L516,176 Z" fill="' + O + '"/>'
@@ -110,11 +110,11 @@
       + '#garage{position:relative;height:280vh;background:#0C0D0F;color:#EEEAE2}'
       + '#garage .garage-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,22px);overflow:hidden;padding-top:clamp(84px,13vh,128px);padding-bottom:24px}'
       + '#garage .garage-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}'
-      + '#garage .garage-tag{font-family:' + MONO + ';font-size:12px;letter-spacing:.14em;color:' + O + '}'
-      + '#garage h2{margin:6px 0 0;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(28px,4.6vw,60px);line-height:1;letter-spacing:-.01em}'
+      + '#garage .garage-tag{font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;color:' + O + '}'
+      + '#garage h2{margin:6px 0 0;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(28px,4.6vw,60px);line-height:1;letter-spacing:-.01em}'
       + '#garage .garage-sub{margin:10px 0 0;max-width:46ch;color:#C9CCD1;font-size:clamp(14px,1.4vw,17px);line-height:1.5}'
-      + '#garage .garage-read{font-family:' + MONO + ';font-size:12px;letter-spacing:.14em;color:#A3A8B0;text-align:right;min-width:190px}'
-      + '#garage .garage-read b{display:block;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(30px,4vw,48px);color:#EEEAE2;letter-spacing:0;font-variant-numeric:tabular-nums}'
+      + '#garage .garage-read{font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;color:#A3A8B0;text-align:right;min-width:190px}'
+      + '#garage .garage-read b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(30px,4vw,48px);color:#EEEAE2;letter-spacing:0;font-variant-numeric:tabular-nums}'
       + '#garage .garage-bar{height:3px;background:#2B2F35;border-radius:3px;overflow:hidden;margin-top:8px}'
       + '#garage .garage-bar i{display:block;height:100%;width:0;background:' + O + '}'
       + '#garage .garage-head>div:first-child{flex:1 1 480px;min-width:0}'
@@ -134,11 +134,11 @@
       + '#garage{height:620vh}'
       + '#garage .tour{position:relative;width:min(100%,calc(62vh * 1672 / 941));aspect-ratio:1672/941;margin:0 auto;border-radius:18px;overflow:hidden;background:#050506;border:1px solid #2B2F35}'
       + '#garage .tour img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-drag:none}'
-      + '#garage .tour-dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:' + O + ';box-shadow:0 0 0 0 rgba(255,107,26,.7);animation:tour-pulse 1.4s infinite;transition:opacity .3s;pointer-events:none}'
-      + '@keyframes tour-pulse{70%{box-shadow:0 0 0 18px rgba(255,107,26,0)}100%{box-shadow:0 0 0 0 rgba(255,107,26,0)}}'
+      + '#garage .tour-dot{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:' + O + ';box-shadow:0 0 0 0 rgba(226,58,80,.7);animation:tour-pulse 1.4s infinite;transition:opacity .3s;pointer-events:none}'
+      + '@keyframes tour-pulse{70%{box-shadow:0 0 0 18px rgba(226,58,80,0)}100%{box-shadow:0 0 0 0 rgba(226,58,80,0)}}'
       + '#garage .tour-cap{position:absolute;left:16px;bottom:16px;max-width:min(420px,calc(100% - 32px));padding:14px 16px;border-radius:14px;background:rgba(12,13,15,.86);backdrop-filter:blur(8px);border:1px solid #2B2F35}'
-      + '#garage .tour-cap .n{display:block;font-family:' + MONO + ';font-size:11px;letter-spacing:.14em;color:' + O + '}'
-      + '#garage .tour-cap b{display:block;margin-top:4px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:115%;font-size:clamp(18px,2.2vw,26px);line-height:1.1}'
+      + '#garage .tour-cap .n{display:block;font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;color:' + O + '}'
+      + '#garage .tour-cap b{display:block;margin-top:4px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.1}'
       + '#garage .tour-cap p{margin:6px 0 0;color:#C9CCD1;font-size:clamp(13px,1.2vw,15px);line-height:1.45}'
       + '@media (max-width:640px){#garage .tour{width:100%;aspect-ratio:auto;height:52vh}#garage .tour-cap{left:10px;right:10px;bottom:10px;max-width:none;padding:10px 12px}}'
       + '@media (prefers-reduced-motion: reduce){#garage{height:auto}#garage .tour-dot{display:none}}'
@@ -148,11 +148,11 @@
       + '.car-scene .cs-wall::after{content:"";position:absolute;left:0;right:0;bottom:18%;height:10px;background:repeating-linear-gradient(90deg,' + O + ' 0 60px,#EEEAE2 60px 120px);opacity:.75}'
       + '.car-scene .cs-lane{position:absolute;left:0;right:0;bottom:0;height:54%;background:#1A1C20}'
       + '.car-scene .cs-lane::before{content:"";position:absolute;left:0;right:0;top:16%;border-top:3px dashed rgba(238,234,226,.35)}'
-      + '.car-scene .cs-box{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:min(86vw,900px);height:44%;border:4px solid ' + O + ';border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(20px,4vw,44px);color:rgba(255,107,26,.35);letter-spacing:.3em}'
+      + '.car-scene .cs-box{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:min(86vw,900px);height:44%;border:4px solid ' + O + ';border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(20px,4vw,44px);color:rgba(226,58,80,.35);letter-spacing:.03em}'
       + '.car-scene .cs-car{position:absolute;left:50%;bottom:19%;width:min(94vw,1000px);transform:translateX(-50%)}'
       + '.car-scene .cs-car svg{display:block;width:100%;height:auto;overflow:visible}'
-      + '.car-scene .cs-cap{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:' + MONO + ';font-size:clamp(12px,1.6vw,16px);letter-spacing:.24em;color:#EEEAE2}'
-      + '.car-scene .cs-cap b{display:block;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(34px,7vw,84px);letter-spacing:.02em;color:' + O + ';line-height:1;margin-bottom:8px}';
+      + '.car-scene .cs-cap{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:' + MONO + ';font-size:clamp(12px,1.6vw,16px);letter-spacing:.03em;color:#EEEAE2}'
+      + '.car-scene .cs-cap b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(34px,7vw,84px);letter-spacing:.02em;color:' + O + ';line-height:1;margin-bottom:8px}';
     document.head.appendChild(s);
   }
 

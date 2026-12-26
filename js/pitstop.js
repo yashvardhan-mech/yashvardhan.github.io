@@ -8,8 +8,8 @@
   'use strict';
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ORANGE = '#FF6B1A', CHALK = '#EEEAE2', ASPHALT = '#0C0D0F', PANEL = '#15171A', RULE = '#3A3F46';
-  var MONO = "'IBM Plex Mono', ui-monospace, monospace";
+  var ORANGE = '#E23A50', CHALK = '#EEEAE2', ASPHALT = '#0C0D0F', PANEL = '#15171A', RULE = '#3A3F46';
+  var MONO = "'Sofia Sans',system-ui,sans-serif";
 
   function store(key, val) {
     try { if (val === undefined) return sessionStorage.getItem(key); sessionStorage.setItem(key, val); } catch (e) { return null; }
@@ -20,6 +20,9 @@
     return el.animate(frames, Object.assign({ fill: 'forwards' }, opts)).finished.catch(function () {});
   }
 
+  // sections glide up and settle: one direction, no tilt, no bounce
+  var BOLT = '.bolt{opacity:0;transform:translateY(26px);transition:opacity .8s ease-out,transform 1s cubic-bezier(.22,.8,.24,1)}';
+
   /* ---------- styles ---------- */
   var css = ''
     + '.pit-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;pointer-events:auto}'
@@ -29,23 +32,23 @@
     + '.pit-rig{position:relative;width:min(56vmin,380px);aspect-ratio:1}'
     + '.pit-rig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}'
     + '.pit-board{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:' + MONO + ';color:' + CHALK + '}'
-    + '.pit-board .lbl{font-size:12px;letter-spacing:.14em;color:#A3A8B0}'
-    + '.pit-board .time{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:125%;font-size:clamp(34px,6vw,56px);line-height:1;font-variant-numeric:tabular-nums}'
+    + '.pit-board .lbl{font-size:14px;letter-spacing:.03em;color:#A3A8B0}'
+    + '.pit-board .time{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;font-variant-numeric:tabular-nums}'
     + '.pit-lights{display:flex;gap:10px}.pit-lights span{width:14px;height:14px;border-radius:50%;background:#3A1A10;transition:background .15s,box-shadow .15s}'
     + '.pit-lights span.red{background:#E5372B;box-shadow:0 0 12px #E5372B}.pit-lights.go span{background:#2BD46A;box-shadow:0 0 12px #2BD46A}'
-    + '.pit-skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid ' + RULE + ';background:' + PANEL + ';color:' + CHALK + ';font-family:' + MONO + ';font-size:12px;letter-spacing:.12em;cursor:pointer}'
+    + '.pit-skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid ' + RULE + ';background:' + PANEL + ';color:' + CHALK + ';font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer}'
     + '.pit-skip:hover{border-color:' + ORANGE + '}'
-    + '.bolt{opacity:0;transform:translateY(28px) rotate(-1.5deg);transition:opacity .55s ease,transform .7s cubic-bezier(.2,1.4,.4,1)}'
+    + '' + BOLT + ''
     + '.bolt.bolted{opacity:1;transform:none}'
     + '@keyframes pit-torque{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}'
     + '.pit-ring{position:absolute;display:none;border-radius:50%;border:3px solid ' + ORANGE + ';box-sizing:border-box;pointer-events:none;animation:pit-pulse 1.2s ease-out infinite}'
-    + '@keyframes pit-pulse{0%{box-shadow:0 0 0 0 rgba(255,107,26,.55);opacity:1}100%{box-shadow:0 0 0 22px rgba(255,107,26,0);opacity:.6}}'
+    + '@keyframes pit-pulse{0%{box-shadow:0 0 0 0 rgba(226,58,80,.55);opacity:1}100%{box-shadow:0 0 0 22px rgba(226,58,80,0);opacity:.6}}'
     + '.pit-hot{position:absolute;display:none;border-radius:50%;background:transparent;border:none;cursor:pointer;touch-action:none;z-index:2;padding:0}'
     + '.pit-hot:focus-visible{outline:3px solid ' + ORANGE + ';outline-offset:4px}'
     + '.pit-gantry{display:flex;gap:10px;padding:10px 14px;border-radius:12px;background:#000;border:1px solid #2B2F35;margin-bottom:6px}'
     + '.pit-gantry span{width:26px;height:26px;border-radius:50%;background:#2A1210;box-shadow:inset 0 0 0 3px #111;transition:background .08s,box-shadow .08s}'
     + '.pit-gantry span.on{background:#FF2A1F;box-shadow:0 0 18px 4px rgba(255,42,31,.7),inset 0 0 0 3px #111}'
-    + '.pit-mute{position:fixed;left:20px;bottom:20px;z-index:10000;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid ' + RULE + ';background:rgba(21,23,26,.88);color:' + CHALK + ';font-family:' + MONO + ';font-size:11px;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(6px)}'
+    + '.pit-mute{position:fixed;left:20px;bottom:20px;z-index:10000;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border-radius:6px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer;font-weight:600}'
     + '.pit-mute:hover{border-color:' + ORANGE + '}.pit-mute[aria-pressed="false"] .pit-wave{opacity:.2}.pit-mute:focus-visible{outline:3px solid ' + ORANGE + ';outline-offset:3px}'
     + '@media (prefers-reduced-motion:reduce){.bolt{opacity:1;transform:none;transition:none}}';
   var st = document.createElement('style'); st.id = 'pitstop-css'; st.textContent = css; document.head.appendChild(st);
@@ -147,7 +150,7 @@
       try { localStorage.setItem('pit-muted', m ? '1' : '0'); } catch (e) {}
       if (m && ctx) ctx.suspend();
       if (!m) { ac(); play('beep'); }
-      document.querySelectorAll('.pit-mute').forEach(function (b) { b.setAttribute('aria-pressed', m ? 'false' : 'true'); b.querySelector('span').textContent = m ? 'SOUND OFF' : 'SOUND ON'; });
+      document.querySelectorAll('.pit-mute').forEach(function (b) { b.setAttribute('aria-pressed', m ? 'false' : 'true'); b.querySelector('span').textContent = m ? 'Sound off' : 'Sound on'; });
     }
     return { play: play, unlock: ac, isMuted: function () { return muted; }, setMuted: setMuted, DEFS: DEFS, noiseBuffer: noiseBuffer };
   })();
@@ -158,7 +161,7 @@
     b.type = 'button'; b.className = 'pit-mute';
     b.setAttribute('aria-label', 'Sound effects');
     b.setAttribute('aria-pressed', Sfx.isMuted() ? 'false' : 'true');
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="pit-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>' + (Sfx.isMuted() ? 'SOUND OFF' : 'SOUND ON') + '</span>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="pit-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>' + (Sfx.isMuted() ? 'Sound off' : 'Sound on') + '</span>';
     b.addEventListener('click', function () { Sfx.setMuted(!Sfx.isMuted()); });
     document.body.appendChild(b);
   }
@@ -184,7 +187,7 @@
   function nutSVG() {
     var pts = [];
     for (var i = 0; i < 6; i++) { var a = (i * 60 + 30) * Math.PI / 180; pts.push((24 * Math.cos(a)).toFixed(1) + ',' + (24 * Math.sin(a)).toFixed(1)); }
-    return '<svg viewBox="-150 -150 300 300" aria-hidden="true"><g class="nut"><polygon points="' + pts.join(' ') + '" fill="' + ORANGE + '"/><circle r="9" fill="' + ASPHALT + '"/><circle r="15" fill="none" stroke="#B9480F" stroke-width="2"/></g></svg>';
+    return '<svg viewBox="-150 -150 300 300" aria-hidden="true"><g class="nut"><polygon points="' + pts.join(' ') + '" fill="' + ORANGE + '"/><circle r="9" fill="' + ASPHALT + '"/><circle r="15" fill="none" stroke="#8E1226" stroke-width="2"/></g></svg>';
   }
   function gunSVG() {
     // wheel gun pointing left; socket tip sits on the nut at (0,0)
@@ -209,7 +212,7 @@
           + '<div class="w-nut">' + nutSVG() + '</div><div class="w-gun">' + gunSVG() + '</div></div>'
           + '<div class="pit-board"><div class="pit-lights"><span></span><span></span><span></span></div>'
           + '<span class="time">0.00 s</span><span class="lbl" aria-live="polite">PIT STOP</span></div></div>'
-          + '<button class="pit-skip" type="button">SKIP PIT STOP ›</button>'
+          + '<button class="pit-skip" type="button">Skip pit stop</button>'
         : '');
     document.body.appendChild(o);
     return o;
@@ -220,8 +223,8 @@
     var stage = o.querySelector('.pit-stage'), skip = o.querySelector('.pit-skip');
     if (skip) skip.remove();
     var p = [
-      anim(o.querySelector('.pit-door.top'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)' }),
-      anim(o.querySelector('.pit-door.bottom'), [{ transform: 'translateY(0)' }, { transform: 'translateY(101%)' }], { duration: 650, easing: 'cubic-bezier(.7,0,.2,1)' })
+      anim(o.querySelector('.pit-door.top'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }], { duration: 950, easing: 'cubic-bezier(.76,0,.18,1)' }),
+      anim(o.querySelector('.pit-door.bottom'), [{ transform: 'translateY(0)' }, { transform: 'translateY(101%)' }], { duration: 950, easing: 'cubic-bezier(.76,0,.18,1)' })
     ];
     if (stage) p.push(anim(stage, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.08)' }], { duration: 300 }));
     return Promise.all(p).then(function () { o.remove(); });
@@ -302,39 +305,39 @@
       async function unscrew() {
         dots[0].classList.add('red'); Sfx.play('beep');
         Sfx.play('whoosh', 0.25);
-        await anim(gun, [{ transform: 'translateX(140%)' }, { transform: 'translateX(0)' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
+        await anim(gun, [{ transform: 'translateX(140%)' }, { transform: 'translateX(0)' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.24,1)' });
         gun.style.animation = 'pit-torque .08s linear 5'; Sfx.play('gun', 0.46);
-        await anim(nut, [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-900deg) scale(1.25)' }], { duration: 440, easing: 'ease-in' });
+        await anim(nut, [{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-900deg) scale(1.25)' }], { duration: 520, easing: 'cubic-bezier(.5,0,.75,.6)' });
         gun.style.animation = '';
         anim(nut, [{ transform: 'rotate(-900deg) scale(1.25)', opacity: 1 }, { transform: 'rotate(-900deg) scale(1.25) translateY(-30%)', opacity: 0 }], { duration: 200 });
-        await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(70%)' }], { duration: 180 });
+        await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(70%)' }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' });
       },
       async function tyreOff() {
         dots[1].classList.add('red'); Sfx.play('beep');
         Sfx.play('whoosh', 0.7);
         var from = oldW.style.transform || 'translateX(0)';
-        anim(oldSpin, [{ transform: 'rotate(0)' }, { transform: 'rotate(-220deg)' }], { duration: 380 });
-        await anim(oldW, [{ transform: from, opacity: 1 }, { transform: 'translateX(-170%)', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.6,0,.9,.6)' });
+        anim(oldSpin, [{ transform: 'rotate(0)' }, { transform: 'rotate(-220deg)' }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.5)' });
+        await anim(oldW, [{ transform: from, opacity: 1 }, { transform: 'translateX(-170%)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.5)' });
         // the fresh tyre rolls up and waits beside the hub
         Sfx.play('whoosh', 0.3);
-        anim(newSpin, [{ transform: 'rotate(200deg)' }, { transform: 'rotate(0)' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
-        await anim(newW, [{ transform: 'translateX(160%)', opacity: 0 }, { transform: 'translateX(48%) scale(.8)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
+        anim(newSpin, [{ transform: 'rotate(200deg)' }, { transform: 'rotate(0)' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.24,1)' });
+        await anim(newW, [{ transform: 'translateX(160%)', opacity: 0 }, { transform: 'translateX(48%) scale(.8)', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.22,.8,.24,1)' });
         newW.style.opacity = '1'; newW.style.transform = 'translateX(48%) scale(.8)';
       },
       async function tyreOn() {
         dots[2].classList.add('red'); Sfx.play('beep');
         Sfx.play('whoosh', 0.45); Sfx.play('thud', 0.9, 0.3);
         var from = newW.style.transform || 'translateX(48%) scale(.8)';
-        anim(newSpin, [{ transform: 'rotate(120deg)' }, { transform: 'rotate(0)' }], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1)' });
-        await anim(newW, [{ transform: from, opacity: 1 }, { transform: 'translateX(-2%) scale(1)', opacity: 1, offset: .8 }, { transform: 'translateX(0) scale(1)', opacity: 1 }], { duration: 360, easing: 'cubic-bezier(.2,.9,.3,1)' });
+        anim(newSpin, [{ transform: 'rotate(120deg)' }, { transform: 'rotate(0)' }], { duration: 560, easing: 'cubic-bezier(.22,.8,.24,1)' });
+        await anim(newW, [{ transform: from, opacity: 1 }, { transform: 'translateX(0) scale(1)', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.22,.8,.24,1)' });
         newW.style.transform = 'translateX(0)';
       },
       async function tighten() {
-        await anim(gun, [{ transform: 'translateX(70%)' }, { transform: 'translateX(0)' }], { duration: 160 });
+        await anim(gun, [{ transform: 'translateX(70%)' }, { transform: 'translateX(0)' }], { duration: 320, easing: 'cubic-bezier(.22,.8,.24,1)' });
         gun.style.animation = 'pit-torque .08s linear 5'; Sfx.play('gun', 0.42);
         await anim(nut, [{ transform: 'rotate(-900deg) scale(1.25)', opacity: 0 }, { transform: 'rotate(0) scale(1)', opacity: 1 }], { duration: 400, easing: 'ease-out' });
         gun.style.animation = '';
-        await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(150%)' }], { duration: 240, easing: 'cubic-bezier(.6,0,.9,.5)' });
+        await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(150%)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.8,.5)' });
         lights.classList.add('go'); Sfx.play('beep', true);
         done = true; cancelAnimationFrame(raf);
         var secs = ((performance.now() - t0) / 1000).toFixed(2);
@@ -386,32 +389,26 @@
     setTimeout(function () { if (!t0 && !done) lbl.textContent = 'STEP 1 OF 4 · TAP THE ORANGE NUT · OR SKIP ›'; }, 5000);
   }
 
-  /* ---------- 2. gear change: tyre off, tyre on ---------- */
+  /* ---------- 2. gear change: old panel slides out, new one slides in ---------- */
+  var swapId = 0, moving = [];
+  function cancelSwap() { swapId++; moving.forEach(function (a) { a.cancel(); }); moving = []; }
   function swap(oldEl, newEl, done) {
-    Sfx.play('clunk'); Sfx.play('whoosh', 0.22, 0.05); Sfx.play('gun', 0.12, 0.62);
-    if (reduce || !oldEl || !newEl || oldEl === newEl || !oldEl.animate) {
-      if (oldEl && oldEl !== newEl) oldEl.hidden = true;
-      if (newEl) newEl.hidden = false;
-      if (done) done();
-      return;
-    }
-    anim(oldEl, [
-      { transform: 'none', opacity: 1, filter: 'blur(0)' },
-      { transform: 'translateX(-60px) rotate(-3deg)', opacity: 0, filter: 'blur(3px)' }
-    ], { duration: 240, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'none' }).then(function () {
-      document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p !== newEl; });
-      oldEl.hidden = true;
-      newEl.hidden = false;
-      if (done) done();
-      return anim(newEl, [
-        { transform: 'translateX(90px) rotate(4deg)', opacity: 0 },
-        { transform: 'translateX(-6px) rotate(-.6deg)', opacity: 1, offset: .7 },
-        { transform: 'none', opacity: 1 }
-      ], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'none' });
-    }).then(function () {
-      newEl.style.animation = 'pit-torque .07s linear 3'; // the wheel gun's final rattle
-      setTimeout(function () { newEl.style.animation = ''; }, 260);
-    });
+    cancelSwap();
+    var id = swapId;
+    Sfx.play('clunk'); Sfx.play('whoosh', 0.22, 0.05);
+    function show() { document.querySelectorAll('.panel').forEach(function (p) { p.hidden = p !== newEl; }); if (done) done(); }
+    if (reduce || !oldEl || !newEl || oldEl === newEl || !oldEl.animate) { show(); return; }
+    var from = oldEl.offsetHeight;
+    var out = oldEl.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-20px)', opacity: 0 }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+    moving.push(out);
+    out.onfinish = function () {
+      if (id !== swapId) return;
+      show(); out.cancel();
+      var to = newEl.offsetHeight, glide = 'cubic-bezier(.22,.8,.24,1)';
+      // the page below follows the panel's height instead of jumping
+      moving.push(newEl.animate([{ height: from + 'px', overflow: 'hidden' }, { height: to + 'px', overflow: 'hidden' }], { duration: 620, easing: glide }));
+      moving.push(newEl.animate([{ transform: 'translateX(28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: glide }));
+    };
   }
 
   /* ---------- 3. bolt sections in on scroll ---------- */
@@ -431,7 +428,7 @@
     els.forEach(function (el) {
       el.classList.add('bolt');
       var n = groups.get(el.parentNode) || 0; groups.set(el.parentNode, n + 1);
-      el.style.transitionDelay = Math.min(n, 6) * 80 + 'ms';
+      el.style.transitionDelay = Math.min(n, 6) * 60 + 'ms';
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('bolted'); io.unobserve(e.target); } });
@@ -451,14 +448,14 @@
       var o = buildOverlay(false);
       var top = o.querySelector('.pit-door.top'), bottom = o.querySelector('.pit-door.bottom');
       Promise.all([
-        anim(top, [{ transform: 'translateY(-101%)' }, { transform: 'translateY(0)' }], { duration: 420, easing: 'cubic-bezier(.7,0,.2,1)' }),
-        anim(bottom, [{ transform: 'translateY(101%)' }, { transform: 'translateY(0)' }], { duration: 420, easing: 'cubic-bezier(.7,0,.2,1)' })
+        anim(top, [{ transform: 'translateY(-101%)' }, { transform: 'translateY(0)' }], { duration: 620, easing: 'cubic-bezier(.76,0,.18,1)' }),
+        anim(bottom, [{ transform: 'translateY(101%)' }, { transform: 'translateY(0)' }], { duration: 620, easing: 'cubic-bezier(.76,0,.18,1)' })
       ]).then(function () { store('pit-nav', '1'); window.location.href = a.href; });
     });
   }
 
   /* ---------- start ---------- */
-  window.PitStop = { sfx: Sfx, swap: swap, replay: function () { store('pit-intro', ''); intro(); } };
+  window.PitStop = { sfx: Sfx, swap: swap, cancel: cancelSwap, replay: function () { store('pit-intro', ''); intro(); } };
 
   function start() {
     muteButton();
