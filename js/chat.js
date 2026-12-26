@@ -60,12 +60,25 @@
   /* ---------- interface ---------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
+  // the yellow gear from the real gearbox, with a face: the body turns, the eyes stay level
+  function face() {
+    var d = '', n = 10, i, k, R = [[-.32, 20], [-.17, 26], [.17, 26], [.32, 20]];
+    for (i = 0; i < n; i++) for (k = 0; k < 4; k++) { var a = (i + R[k][0]) * 2 * Math.PI / n; d += (d ? 'L' : 'M') + (R[k][1] * Math.cos(a)).toFixed(2) + ' ' + (R[k][1] * Math.sin(a)).toFixed(2); }
+    return '<svg class="gear-face" viewBox="-30 -30 60 60" aria-hidden="true"><path class="gf-body" d="' + d + 'Z" fill="#F2B705" stroke="#17191C" stroke-width="2.5" stroke-linejoin="round"/>'
+      + '<g class="gf-eyes"><circle cx="-7" cy="-3" r="6" fill="#fff" stroke="#17191C" stroke-width="1.8"/><circle cx="7" cy="-3" r="6" fill="#fff" stroke="#17191C" stroke-width="1.8"/>'
+      + '<g class="gf-pupils"><circle cx="-7" cy="-3" r="2.7" fill="#17191C"/><circle cx="7" cy="-3" r="2.7" fill="#17191C"/></g></g>'
+      + '<path d="M-6 8Q0 13 6 8" fill="none" stroke="#17191C" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function build() {
-    var open = el('button', 'chat-open', 'Ask me'); open.type = 'button';
+    var open = el('button', 'chat-open'); open.type = 'button';
+    open.innerHTML = face(); open.appendChild(el('span', '', 'Ask Yashvardhan'));
     open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat-box');
     var box = el('section', 'chat-box'); box.id = 'chat-box'; box.hidden = true; box.setAttribute('aria-label', 'Ask Yashvardhan a question');
     var head = el('div', 'chat-head'), title = el('div'), close = el('button', 'chat-close', '×');
-    title.appendChild(el('strong', '', 'Ask me a question'));
+    head.innerHTML = face(); title.className = 'chat-title';
+    title.appendChild(el('strong', '', 'Ask Yashvardhan'));
     title.appendChild(el('span', '', 'Automatic answers, written by me'));
     close.type = 'button'; close.setAttribute('aria-label', 'Close chat');
     head.appendChild(title); head.appendChild(close);
@@ -76,6 +89,7 @@
     box.appendChild(head); box.appendChild(log); box.appendChild(form);
     document.body.appendChild(box); document.body.appendChild(open);
 
+    var wait = 0;
     function chips(ids) {
       var old = log.querySelector('.chat-chips'); if (old) old.remove();
       var wrap = el('div', 'chat-chips');
@@ -99,19 +113,55 @@
     function ask(text) {
       text = text.trim(); if (!text) return;
       var mine = el('div', 'chat-msg me', text); log.appendChild(mine);
-      reply(answer(text));
-      log.scrollTop = mine.offsetTop - 12; // start at the question, so a long answer reads from the top
+      var old = log.querySelector('.chat-chips'); if (old) old.remove();
+      clearTimeout(wait); var dots = log.querySelector('.chat-dots'); if (dots) dots.remove();
+      function say() { if (dots) dots.remove(); reply(answer(text)); log.scrollTop = mine.offsetTop - 12; } // start at the question, so a long answer reads from the top
+      if (still) { dots = null; say(); return; }
+      dots = el('div', 'chat-msg chat-dots'); dots.innerHTML = '<i></i><i></i><i></i>'; dots.setAttribute('aria-hidden', 'true');
+      log.appendChild(dots); log.scrollTop = log.scrollHeight;
+      wait = setTimeout(say, 550);
     }
     function toggle(on) {
       box.hidden = !on; open.setAttribute('aria-expanded', String(on));
       document.body.classList.toggle('chat-on', on);
-      if (on) input.focus({ preventScroll: true }); else open.focus({ preventScroll: true });
+      if (on) { hush(); input.focus({ preventScroll: true }); } else open.focus({ preventScroll: true });
     }
     open.addEventListener('click', function () { toggle(true); });
     close.addEventListener('click', function () { toggle(false); });
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
     form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
     reply({ a: 'Hi, I\'m Yashvardhan. What would you like to know?', next: DB.start });
+
+    /* a small speech bubble now and then, until the chat has been opened or the bubble closed */
+    var tip = el('div', 'chat-tip'), tipText = el('span'), tipX = el('button', '', '×'), turn = 0, tipTimer = 0, quiet = false;
+    tipX.type = 'button'; tipX.setAttribute('aria-label', 'Hide suggestions'); tip.appendChild(tipText); tip.appendChild(tipX); document.body.appendChild(tip);
+    try { quiet = sessionStorage.getItem('chat-quiet') === '1'; } catch (e) {}
+    function hush() { quiet = true; clearTimeout(tipTimer); tip.classList.remove('on'); try { sessionStorage.setItem('chat-quiet', '1'); } catch (e) {} }
+    tipX.addEventListener('click', hush);
+    tipText.addEventListener('click', function () { toggle(true); });
+    function nudge() {
+      if (quiet || turn >= DB.nudges.length) return;
+      if (document.querySelector('.pit-overlay,.tt') || document.hidden) { tipTimer = setTimeout(nudge, 3000); return; }
+      tipText.textContent = DB.nudges[turn++]; tip.classList.add('on');
+      tipTimer = setTimeout(function () { tip.classList.remove('on'); tipTimer = setTimeout(nudge, 14000); }, 6000);
+    }
+    tipTimer = setTimeout(nudge, 5000);
+
+    /* the eyes follow the pointer */
+    if (!still) {
+      var queued = false, mx = 0, my = 0;
+      addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY; if (queued) return; queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          document.querySelectorAll('.gear-face').forEach(function (s) {
+            var r = s.getBoundingClientRect(); if (!r.width) return;
+            var a = Math.atan2(my - r.top - r.height / 2, mx - r.left - r.width / 2);
+            s.querySelector('.gf-pupils').style.transform = 'translate(' + (2.6 * Math.cos(a)).toFixed(2) + 'px,' + (2.6 * Math.sin(a)).toFixed(2) + 'px)';
+          });
+        });
+      }, { passive: true });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

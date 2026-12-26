@@ -1,5 +1,5 @@
 /* Shift: opening titles. An original motorsport-style title sequence built from Yashvardhan's own photos.
-   Plays after "lights out" (before the garage doors open) once per visit, and from the "Watch the intro" button.
+   Plays after the pit stop (before the garage doors open) once per visit, and from the "Watch the intro" button.
    Plain script; skippable (button, Esc, click); skipped entirely for reduced motion. */
 (function () {
   'use strict';

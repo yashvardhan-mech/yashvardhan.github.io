@@ -253,23 +253,22 @@
   }
   function cap(sc, big, small) { sc.querySelector('.cs-cap').innerHTML = (big ? '<b>' + big + '</b>' : '') + (small || ''); }
 
-  async function arrive(overlay) {
+  // gate: waits for the visitor to choose, once the car has stopped
+  async function arrive(overlay, gate) {
     if (reduce) return;
     var sc = sceneFor(overlay);
     var drive = sc.querySelector('.cs-drive'), body = sc.querySelector('.body'), jf = sc.querySelector('.jf'), jr = sc.querySelector('.jr');
     jf.style.opacity = '0'; jr.style.opacity = '0';
-    cap(sc, 'BOX, BOX', 'IN THIS LAP · CONFIRM');
+    cap(sc, '', '');
     engine(260, 80, 1.4, 0.2); sfx('whoosh', 0.6);
     spinWheels(sc, 9, 1300, 'cubic-bezier(.15,.7,.25,1)');
     await anim(drive, [{ transform: 'translateX(-130vw)' }, { transform: 'translateX(0)' }], { duration: 1300, easing: 'cubic-bezier(.15,.7,.25,1)' });
     // jacks in, car up
-    cap(sc, 'JACKS UP', 'CREW READY');
     anim(jf, [{ transform: 'translateX(90px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
     await anim(jr, [{ transform: 'translateX(-90px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
     sfx('clunk');
     await anim(body, [{ transform: 'translateY(0)' }, { transform: 'translateY(-12px)' }], { duration: 160, easing: 'ease-out' });
-    cap(sc, 'YOUR TURN', 'CHANGE THE FRONT-LEFT TYRE');
-    await wait(650);
+    if (gate) await gate(); else await wait(400);
     // zoom into the front wheel, then hand over to the close-up
     var w = sc.querySelector('.w-front').getBoundingClientRect(), box = sc.getBoundingClientRect();
     sc.style.transformOrigin = (w.left + w.width / 2 - box.left) + 'px ' + (w.top + w.height / 2 - box.top) + 'px';
@@ -283,7 +282,7 @@
     var sc = overlay.querySelector('.car-scene'); if (!sc) return;
     var drive = sc.querySelector('.cs-drive'), body = sc.querySelector('.body'), jf = sc.querySelector('.jf'), jr = sc.querySelector('.jr');
     sc.style.visibility = 'visible';
-    cap(sc, 'JACKS DOWN', 'GO, GO, GO');
+    cap(sc, 'And it\'s off!', '');
     await anim(sc, [{ transform: 'scale(3.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.8,.3,1)' });
     await anim(body, [{ transform: 'translateY(-12px)' }, { transform: 'translateY(0)' }], { duration: 140, easing: 'ease-in' });
     sfx('thud', 0.8);

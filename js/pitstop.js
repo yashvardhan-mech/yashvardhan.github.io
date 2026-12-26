@@ -32,10 +32,7 @@
     + '.pit-rig{position:relative;width:min(56vmin,380px);aspect-ratio:1}'
     + '.pit-rig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}'
     + '.pit-board{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:' + MONO + ';color:' + CHALK + '}'
-    + '.pit-board .lbl{font-size:14px;letter-spacing:.03em;color:#A3A8B0}'
     + '.pit-board .time{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;font-variant-numeric:tabular-nums}'
-    + '.pit-lights{display:flex;gap:10px}.pit-lights span{width:14px;height:14px;border-radius:50%;background:#3A1A10;transition:background .15s,box-shadow .15s}'
-    + '.pit-lights span.red{background:#E5372B;box-shadow:0 0 12px #E5372B}.pit-lights.go span{background:#2BD46A;box-shadow:0 0 12px #2BD46A}'
     + '.pit-skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid ' + RULE + ';background:' + PANEL + ';color:' + CHALK + ';font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer}'
     + '.pit-skip:hover{border-color:' + ORANGE + '}'
     + '' + BOLT + ''
@@ -45,9 +42,25 @@
     + '@keyframes pit-pulse{0%{box-shadow:0 0 0 0 rgba(226,58,80,.55);opacity:1}100%{box-shadow:0 0 0 22px rgba(226,58,80,0);opacity:.6}}'
     + '.pit-hot{position:absolute;display:none;border-radius:50%;background:transparent;border:none;cursor:pointer;touch-action:none;z-index:2;padding:0}'
     + '.pit-hot:focus-visible{outline:3px solid ' + ORANGE + ';outline-offset:4px}'
-    + '.pit-gantry{display:flex;gap:10px;padding:10px 14px;border-radius:12px;background:#000;border:1px solid #2B2F35;margin-bottom:6px}'
-    + '.pit-gantry span{width:26px;height:26px;border-radius:50%;background:#2A1210;box-shadow:inset 0 0 0 3px #111;transition:background .08s,box-shadow .08s}'
-    + '.pit-gantry span.on{background:#FF2A1F;box-shadow:0 0 18px 4px rgba(255,42,31,.7),inset 0 0 0 3px #111}'
+    + '.pit-say{text-align:center;color:' + CHALK + ';font-family:' + MONO + ';min-height:92px}'
+    + '.pit-say b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(34px,5vw,54px);line-height:1.05}'
+    + '.pit-say span{display:block;margin-top:8px;font-size:18px;color:#C6CBCF}'
+    + '.pit-steps{display:flex;gap:8px}.pit-steps span{width:44px;height:6px;border-radius:3px;background:#33383D;transition:background .3s}.pit-steps span.on{background:' + ORANGE + '}'
+    + '.pit-hand{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:14px 0 0 -14px;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}'
+    + '.pit-hand.tap{display:block;animation:pit-tap 1.3s ease-in-out infinite}.pit-hand.swipe{display:block;animation:pit-swipe 1.7s cubic-bezier(.4,0,.2,1) infinite}'
+    + '@keyframes pit-tap{0%,100%{transform:translate(10px,14px)}45%{transform:none}55%{transform:scale(.88)}65%{transform:none}}'
+    + '@keyframes pit-swipe{0%{transform:translateX(70px);opacity:0}18%{transform:translateX(70px);opacity:1}75%{transform:translateX(-110px);opacity:1}100%{transform:translateX(-120px);opacity:0}}'
+    + '.pit-card{position:absolute;z-index:7;left:50%;top:7vh;width:min(620px,calc(100vw - 40px));transform:translateX(-50%);text-align:center;color:' + CHALK + ';font-family:' + MONO + '}'
+    + '.pit-card.end{padding:24px 0;background:' + ASPHALT + ';top:50%;transform:translate(-50%,-50%)}'
+    + '.pit-card h2{margin:0;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(38px,6vw,64px);line-height:1.04}'
+    + '.pit-card p{margin:14px auto 0;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:#D5D9DC}'
+    + '.pit-card .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}'
+    + '.pit-card button{min-height:52px;padding:0 26px;border-radius:8px;border:1px solid #6A7178;background:' + PANEL + ';color:' + CHALK + ';font:700 18px ' + MONO + ';cursor:pointer;transition:transform .2s,filter .2s}'
+    + '.pit-card button.go{background:#C4183A;border-color:#C4183A;color:#fff}.pit-card button:hover{transform:translateY(-2px);filter:brightness(1.12)}'
+    + '.pit-card button:focus-visible{outline:3px solid ' + CHALK + ';outline-offset:3px}'
+    + '.pit-bars{margin:28px 0 4px;display:grid;grid-template-columns:auto 1fr auto;gap:12px 14px;align-items:center;text-align:left;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}'
+    + '.pit-bars i{display:block;height:16px;border-radius:4px;background:#8A9198;transform-origin:0 50%}.pit-bars i.you{background:' + ORANGE + '}'
+    + '@media (max-height:560px){.pit-card{top:3vh}.pit-card p{margin-top:8px}.pit-card .row{margin-top:12px}.pit-rig{width:42vh}.pit-say{min-height:0}}'
     + '.pit-mute{position:fixed;left:20px;bottom:20px;z-index:10000;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border-radius:6px;border:1px solid var(--rule-2);background:var(--panel);color:var(--chalk);font-family:' + MONO + ';font-size:14px;letter-spacing:.03em;cursor:pointer;font-weight:600}'
     + '.pit-mute:hover{border-color:' + ORANGE + '}.pit-mute[aria-pressed="false"] .pit-wave{opacity:.2}.pit-mute:focus-visible{outline:3px solid ' + ORANGE + ';outline-offset:3px}'
     + '@media (prefers-reduced-motion:reduce){.bolt{opacity:1;transform:none;transition:none}}';
@@ -207,12 +220,11 @@
     o.className = 'pit-overlay';
     o.innerHTML = '<div class="pit-door top"></div><div class="pit-door bottom"></div>'
       + (withRig
-        ? '<div class="pit-stage" aria-hidden="true"><div class="pit-rig">'
+        ? '<div class="pit-stage" aria-hidden="true"><div class="pit-say" aria-live="polite"><b></b><span></span></div><div class="pit-rig">'
           + '<div class="w-old">' + wheelSVG(false) + '</div><div class="w-new">' + wheelSVG(true) + '</div>'
           + '<div class="w-nut">' + nutSVG() + '</div><div class="w-gun">' + gunSVG() + '</div></div>'
-          + '<div class="pit-board"><div class="pit-lights"><span></span><span></span><span></span></div>'
-          + '<span class="time">0.00 s</span><span class="lbl" aria-live="polite">PIT STOP</span></div></div>'
-          + '<button class="pit-skip" type="button">Skip pit stop</button>'
+          + '<div class="pit-board"><span class="time">0.00 s</span><div class="pit-steps"><span></span><span></span><span></span><span></span></div></div></div>'
+          + '<button class="pit-skip" type="button">Skip to the website</button>'
         : '');
     document.body.appendChild(o);
     return o;
@@ -230,29 +242,22 @@
     return Promise.all(p).then(function () { o.remove(); });
   }
 
-  /* five red lights, then lights out */
-  async function lightsOut(board, lbl) {
-    var g = document.createElement('div');
-    g.className = 'pit-gantry';
-    for (var i = 0; i < 5; i++) g.appendChild(document.createElement('span'));
-    board.insertBefore(g, board.firstChild);
-    if (g.animate) await anim(g, [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 220 });
-    var lamps = g.querySelectorAll('span');
-    for (var j = 0; j < 5; j++) { lamps[j].classList.add('on'); Sfx.play('beep'); lbl.textContent = 'STARTING LIGHTS · ' + (j + 1) + ' OF 5'; await wait(380); }
-    await wait(500 + Math.random() * 500);
-    lamps.forEach(function (l) { l.classList.remove('on'); });
-    lbl.textContent = 'LIGHTS OUT';
-    Sfx.play('whoosh', 0.8); Sfx.play('gun', 0.25, 0.05);
-    await wait(260);
+  /* ---------- 1. intro: the visitor does the pit stop ---------- */
+  var HAND = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6c-3 0-5 2-5 5v26l-5-5c-2-2-5-2-7 0s-2 5 0 7l13 16c3 4 7 6 12 6h8c8 0 14-6 14-14V30c0-3-2-5-4.5-5S43 27 43 29c0-3-2-5-4.5-5S34 26 34 28c0-3-2-5-4.5-5-1 0-2 .4-2.5 1V11c0-3-2-5-5-5z" fill="#fff" stroke="#17191C" stroke-width="3" stroke-linejoin="round"/></svg>';
+  function card(o, cls, html) {
+    var c = document.createElement('div'); c.className = 'pit-card ' + cls; c.innerHTML = html; o.appendChild(c);
+    anim(c, [{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    return c;
   }
 
-  /* ---------- 1. intro: the visitor does the pit stop ---------- */
-  function intro() {
+  // again: straight to the tyre, for another try
+  function intro(again) {
     var o = buildOverlay(true);
     var q = function (s) { return o.querySelector(s); };
     var rig = q('.pit-rig'), oldW = q('.w-old'), newW = q('.w-new'), nut = q('.w-nut'), gun = q('.w-gun');
     var oldSpin = oldW.querySelector('.spinme'), newSpin = newW.querySelector('.spinme');
-    var time = q('.time'), lbl = q('.lbl'), lights = q('.pit-lights'), dots = lights.querySelectorAll('span');
+    var time = q('.time'), say = q('.pit-say'), dots = o.querySelectorAll('.pit-steps span');
+    function tell(big, small) { say.querySelector('b').textContent = big; say.querySelector('span').textContent = small; }
     [oldW, newW, nut, gun].forEach(function (e) { e.style.position = 'absolute'; e.style.inset = '0'; });
     newW.style.opacity = '0';
     newW.style.transform = 'translateX(160%)';
@@ -265,6 +270,7 @@
     var ring = document.createElement('div');
     ring.className = 'pit-ring';
     rig.appendChild(ring);
+    var hand = document.createElement('div'); hand.className = 'pit-hand'; hand.innerHTML = HAND; rig.appendChild(hand);
     // one real button per step, so keyboard users can do it too
     var hot = document.createElement('button');
     hot.type = 'button';
@@ -276,25 +282,27 @@
     function startClock() { if (!t0) { t0 = performance.now(); tick(); } }
 
     var STEPS = [
-      { text: 'STEP 1 OF 4 · TAP THE NUT TO UNSCREW IT', aria: 'Unscrew the wheel nut', box: [38, 38, 24, 24] },
-      { text: 'STEP 2 OF 4 · SWIPE THE WORN TYRE OFF', aria: 'Pull the worn tyre off', box: [2, 2, 96, 96], drag: oldW },
-      { text: 'STEP 3 OF 4 · PUSH THE FRESH TYRE ON', aria: 'Push the fresh tyre on', box: [60, 12, 76, 76], drag: newW },
-      { text: 'STEP 4 OF 4 · TAP THE NUT TO TIGHTEN IT', aria: 'Tighten the wheel nut', box: [38, 38, 24, 24] }
+      { text: 'Loosen the red nut', how: 'Tap the middle of the wheel', aria: 'Loosen the wheel nut', box: [2, 2, 96, 96], ring: [38, 38, 24, 24], hand: 'tap' },
+      { text: 'Pull off the old tyre', how: 'Swipe left, or just tap it', aria: 'Pull off the old tyre', box: [2, 2, 96, 96], hand: 'swipe', drag: oldW },
+      { text: 'Push on the new tyre', how: 'Swipe left, or just tap it', aria: 'Push on the new tyre', box: [58, 10, 80, 80], hand: 'swipe', drag: newW },
+      { text: 'Tighten it up', how: 'Tap the middle of the wheel', aria: 'Tighten the wheel nut', box: [2, 2, 96, 96], ring: [38, 38, 24, 24], hand: 'tap' }
     ];
     function show(i) {
       var s = STEPS[i];
-      lbl.textContent = s.text;
+      tell(s.text, s.how);
       hot.setAttribute('aria-label', s.aria);
       var b = s.box;
-      [hot, ring].forEach(function (el) { el.style.left = b[0] + '%'; el.style.top = b[1] + '%'; el.style.width = b[2] + '%'; el.style.height = b[3] + '%'; });
+      [hot, ring].forEach(function (el) { if (el === ring && s.ring) b = s.ring; el.style.left = b[0] + '%'; el.style.top = b[1] + '%'; el.style.width = b[2] + '%'; el.style.height = b[3] + '%'; });
       ring.style.display = 'block'; hot.style.display = 'block';
+      hand.style.left = (s.box[0] + s.box[2] / 2) + '%'; hand.className = 'pit-hand ' + s.hand;
       hot.focus({ preventScroll: true });
     }
-    function hideHint() { ring.style.display = 'none'; hot.style.display = 'none'; }
+    function hideHint() { hand.className = 'pit-hand'; ring.style.display = 'none'; hot.style.display = 'none'; }
 
     var finish = function () {
       if (done) return; done = true; cancelAnimationFrame(raf);
       store('pit-intro', '1');
+      o.querySelectorAll('.car-scene,.pit-card').forEach(function (e) { anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).then(function () { e.remove(); }); });
       return openDoors(o);
     };
     q('.pit-skip').addEventListener('click', finish);
@@ -303,7 +311,7 @@
     /* the four actions */
     var ACT = [
       async function unscrew() {
-        dots[0].classList.add('red'); Sfx.play('beep');
+        dots[0].classList.add('on'); Sfx.play('beep');
         Sfx.play('whoosh', 0.25);
         await anim(gun, [{ transform: 'translateX(140%)' }, { transform: 'translateX(0)' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.24,1)' });
         gun.style.animation = 'pit-torque .08s linear 5'; Sfx.play('gun', 0.46);
@@ -313,7 +321,7 @@
         await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(70%)' }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)' });
       },
       async function tyreOff() {
-        dots[1].classList.add('red'); Sfx.play('beep');
+        dots[1].classList.add('on'); Sfx.play('beep');
         Sfx.play('whoosh', 0.7);
         var from = oldW.style.transform || 'translateX(0)';
         anim(oldSpin, [{ transform: 'rotate(0)' }, { transform: 'rotate(-220deg)' }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.5)' });
@@ -325,7 +333,7 @@
         newW.style.opacity = '1'; newW.style.transform = 'translateX(48%) scale(.8)';
       },
       async function tyreOn() {
-        dots[2].classList.add('red'); Sfx.play('beep');
+        dots[2].classList.add('on'); Sfx.play('beep');
         Sfx.play('whoosh', 0.45); Sfx.play('thud', 0.9, 0.3);
         var from = newW.style.transform || 'translateX(48%) scale(.8)';
         anim(newSpin, [{ transform: 'rotate(120deg)' }, { transform: 'rotate(0)' }], { duration: 560, easing: 'cubic-bezier(.22,.8,.24,1)' });
@@ -338,19 +346,35 @@
         await anim(nut, [{ transform: 'rotate(-900deg) scale(1.25)', opacity: 0 }, { transform: 'rotate(0) scale(1)', opacity: 1 }], { duration: 400, easing: 'ease-out' });
         gun.style.animation = '';
         await anim(gun, [{ transform: 'translateX(0)' }, { transform: 'translateX(150%)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.8,.5)' });
-        lights.classList.add('go'); Sfx.play('beep', true);
-        done = true; cancelAnimationFrame(raf);
-        var secs = ((performance.now() - t0) / 1000).toFixed(2);
-        time.textContent = secs + ' s';
-        lbl.textContent = 'YOUR PIT STOP · BACK ON TRACK';
-        await wait(700);
-        if (window.F1Car) await window.F1Car.leave(o);
-        await lightsOut(q('.pit-board'), lbl);
-        if (window.Titles) await window.Titles.play();
-        store('pit-intro', '1');
-        openDoors(o);
+        dots[3].classList.add('on'); Sfx.play('beep', true);
+        var ms = performance.now() - t0; t0 = 0; cancelAnimationFrame(raf);
+        result(ms / 1000);
       }
     ];
+
+    /* the time, next to the fastest real stop: 1.80 s, McLaren, Qatar 2023 */
+    function result(secs) {
+      var s = secs.toFixed(2), REAL = 1.8, max = Math.max(secs, REAL);
+      time.textContent = s + ' s';
+      q('.pit-stage').style.visibility = 'hidden';
+      q('.pit-skip').style.display = 'none';
+      var c = card(o, 'end', '<h2>You did it in ' + s + ' seconds!</h2>'
+        + '<div class="pit-bars"><span>You</span><i class="you" style="width:' + (secs / max * 100) + '%"></i><span>' + s + ' s</span>'
+        + '<span>Fastest ever</span><i style="width:' + (REAL / max * 100) + '%"></i><span>1.80 s</span></div>'
+        + '<p>' + (secs < 6 ? 'That\'s quick! You could join the crew.' : secs < 12 ? 'Nice work. The car is back in the race.' : 'The tyre is on, and the car is ready to go.') + ' The fastest ever is McLaren\'s stop in Qatar in 2023, with a crew of about 20 people.</p>'
+        + '<div class="row"><button type="button" class="go">See my work</button><button type="button" class="more">Try to beat it</button></div>');
+      c.querySelectorAll('.pit-bars i').forEach(function (b, i) { anim(b, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: 200 + i * 150, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'both' }); });
+      var go = c.querySelector('.go'); go.focus({ preventScroll: true });
+      c.querySelector('.more').addEventListener('click', function () { if (done) return; done = true; o.remove(); intro(true); });
+      go.addEventListener('click', async function () {
+        if (done) return; done = true;
+        store('pit-intro', '1');
+        c.remove();
+        if (window.F1Car) await window.F1Car.leave(o);
+        if (window.Titles) await window.Titles.play();
+        openDoors(o);
+      });
+    }
 
     async function act() {
       if (busy || done) return;
@@ -383,10 +407,23 @@
       if (e.detail === 0 || !STEPS[step].drag) act();
     });
 
-    // the car drives into the box first, then the close-up tyre change starts
-    (window.F1Car ? window.F1Car.arrive(o) : Promise.resolve()).then(function () { if (!done) show(0); });
-    // nudge if nobody taps for a while
-    setTimeout(function () { if (!t0 && !done) lbl.textContent = 'STEP 1 OF 4 · TAP THE ORANGE NUT · OR SKIP ›'; }, 5000);
+    if (again) { show(0); return; }
+
+    // the car stops, a line says what is going on, and the visitor decides
+    var skip = q('.pit-skip');
+    function gate() {
+      return new Promise(function (go) {
+        if (done) return;
+        skip.style.display = 'none';
+        var c = card(o, 'start', '<h2>This car needs a new tyre.</h2>'
+          + '<p>In a race, cars stop for fresh tyres. It\'s called a pit stop, and every second counts. How fast can you change one?</p>'
+          + '<div class="row"><button type="button" class="go">Change the tyre</button><button type="button" class="no">Go to the website</button></div>');
+        c.querySelector('.go').focus({ preventScroll: true });
+        c.querySelector('.go').addEventListener('click', function () { Sfx.unlock(); c.remove(); skip.style.display = ''; go(); });
+        c.querySelector('.no').addEventListener('click', finish);
+      });
+    }
+    (window.F1Car ? window.F1Car.arrive(o, gate) : gate()).then(function () { if (!done) show(0); });
   }
 
   /* ---------- 2. gear change: old panel slides out, new one slides in ---------- */
@@ -466,7 +503,7 @@
   });
 
   /* ---------- start ---------- */
-  window.PitStop = { sfx: Sfx, swap: swap, cancel: cancelSwap, replay: function () { store('pit-intro', ''); intro(); } };
+  window.PitStop = { sfx: Sfx, swap: swap, cancel: cancelSwap, replay: function () { store('pit-intro', ''); intro(false); } };
 
   function start() {
     muteButton();
