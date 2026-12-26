@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Condensed:wght@600..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261226">
+  <link rel="stylesheet" href="css/styles.css?v=20261226b">
 </head>
 <body>
 
@@ -96,7 +96,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-weight:800;font-family:var(--display);font-size:clamp(20px,2.2vw,26px)">Without a barrier</span>
-        <div aria-hidden="true" style="display:flex;align-items:center;gap:clamp(4px,1vw,12px)">
+        <div data-heat="chain" aria-hidden="true" style="display:flex;align-items:center;gap:clamp(4px,1vw,12px)">
           <div style="flex:1 1 0;min-width:0;height:clamp(84px,11vw,140px);border-radius:10px;background:var(--ignition);opacity:1"></div>
           <div style="flex:0 0 auto;font-size:clamp(14px,2vw,26px);color:var(--ignition)">→</div>
           <div style="flex:1 1 0;min-width:0;height:clamp(84px,11vw,140px);border-radius:10px;background:var(--ignition);opacity:.82"></div>
@@ -113,7 +113,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-weight:800;font-family:var(--display);font-size:clamp(20px,2.2vw,26px)">With the barrier</span>
-        <div aria-hidden="true" style="display:flex;align-items:center;gap:clamp(4px,1vw,12px)">
+        <div data-heat="barrier" aria-hidden="true" style="display:flex;align-items:center;gap:clamp(4px,1vw,12px)">
           <div style="flex:1 1 0;min-width:0;height:clamp(84px,11vw,140px);border-radius:10px;background:var(--ignition)"></div>
           <div style="flex:0 0 clamp(6px,0.9vw,10px);height:clamp(104px,13.5vw,170px);border-radius:3px;background:repeating-linear-gradient(45deg,#17191C 0 4px,#7C838A 4px 8px)"></div>
           <div style="flex:1 1 0;min-width:0;height:clamp(84px,11vw,140px);border-radius:10px;background:var(--raised);border:2px solid var(--rule-2);box-sizing:border-box"></div>
@@ -218,6 +218,7 @@
     </div>
   </section>
 
-  <script src="js/pitstop.js?v=20261226" defer></script>
+  <script src="js/motion.js?v=20261226b" defer></script>
+  <script src="js/pitstop.js?v=20261226b" defer></script>
 </body>
 </html>

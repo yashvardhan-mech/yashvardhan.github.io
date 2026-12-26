@@ -36,6 +36,8 @@
     return { d: d + 'Z', ra: ra, rf: rf };
   }
 
+  window.SHIFT_GEAR_PATH = gearPath; // motion.js draws the contact gears with the same teeth
+
   function gearGroup(N, cx, cy, off, kind, extra) {
     var g = gearPath(N, cx, cy, off), drive = kind === 'drive';
     var stroke = ' stroke="' + C.line + '" stroke-width="1.5"', hole = '" fill="' + C.hole + '"' + (drive ? '' : stroke) + '/>';
