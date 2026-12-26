@@ -30,8 +30,8 @@ window.SHIFT_CHAT = {
       a: '1st: {1.ratio} ({1.teeth} teeth)\n2nd: {2.ratio} ({2.teeth} teeth)\n3rd: {3.ratio} ({3.teeth} teeth)\n4th: {4.ratio} ({4.teeth} teeth)', next: ['rpm', 'overdrive'] },
     { id: 'rpm', q: 'How fast does each gear turn?', keys: ['rpm', 'speed', 'how fast', 'fastest gear', 'slowest gear', 'rotation', 'output speed'],
       a: 'The output shaft speeds I measured:\n1st: {1.rpm} rpm\n2nd: {2.rpm} rpm\n3rd: {3.rpm} rpm\n4th: {4.rpm} rpm', next: ['measure', 'ratios'] },
-    { id: 'measure', q: 'How did you measure the speeds?', keys: ['measure', 'measured', 'how did you measure', 'count', 'tested the gearbox'],
-      a: 'I counted the output rotations for a minute in every gear. The same numbers became my maths project on ratio and proportion.', next: ['rpm', 'ratios'] },
+    { id: 'measure', q: 'How did you measure the speeds?', keys: ['measure', 'measured', 'how did you measure', 'count', 'tested the gearbox', 'accurate', 'accuracy', 'predicted', 'prediction', 'theory', 'motor speed', 'input speed'],
+      a: 'I counted the output rotations for a minute in every gear. With an average input speed of 76.5 rpm, all four gears match the speeds predicted by their ratios within 5%. The same numbers became my maths project on ratio and proportion.', next: ['rpm', 'ratios'] },
     { id: 'overdrive', q: 'What is overdrive?', keys: ['overdrive'],
       a: 'Overdrive is when the output gear turns faster than the gear driving it. In my gearbox that\'s 4th, with a ratio of {4.ratio}.', next: ['ratios', 'rpm'] },
 

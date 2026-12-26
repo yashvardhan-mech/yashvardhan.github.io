@@ -8,8 +8,8 @@
     N:   { name: 'Neutral', ratio: '—',   teeth: '—',  rpm: 0,   status: 'Neutral. Motor running, output disengaged.' },
     '1': { name: '1st', ratio: '4.00 : 1', teeth: '8 → 32',  rpm: 20,  drive: 8,  output: 32, status: 'Engaged. Output turning at 20 rpm, as measured.' },
     '2': { name: '2nd', ratio: '1.50 : 1', teeth: '16 → 24', rpm: 53,  drive: 16, output: 24, status: 'Engaged. Output turning at 53 rpm, as measured.' },
-    '3': { name: '3rd', ratio: '1.30 : 1', teeth: '20 → 26', rpm: 73,  drive: 20, output: 26, status: 'Engaged. Output turning at 73 rpm, as measured.' },
-    '4': { name: '4th', ratio: '0.64 : 1', teeth: '25 → 16', rpm: 110, drive: 25, output: 16, status: 'Overdrive. Output turning at 110 rpm, as measured.' }
+    '3': { name: '3rd', ratio: '1.00 : 1', teeth: '20 → 20', rpm: 73,  drive: 20, output: 20, status: 'Engaged. Output turning at 73 rpm, as measured.' },
+    '4': { name: '4th', ratio: '0.67 : 1', teeth: '24 → 16', rpm: 110, drive: 24, output: 16, status: 'Overdrive. Output turning at 110 rpm, as measured.' }
   };
 
   window.SHIFT_GEARS = GEARS; // the chat box reads its gearbox numbers from here
@@ -78,7 +78,7 @@
      One simulated output shaft drives everything: the gears, the needle and the rpm
      number all read the same speed, so they rise and settle together. */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MOTOR = 80;                 // rpm of the free-running drive gear in neutral
+  var MOTOR = 76.5;               // average input speed across the four gears, used in neutral
   var shaft = { rpm: 0, target: 0, out: 0, drive: 0, k: 4, neutral: true }; // k = output teeth / drive teeth
   var spinOut = null, spinDrive = null, visible = true, last = 0, running = false;
 
